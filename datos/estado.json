@@ -1,1 +1,76 @@
-{}
+{
+ "ohqcm6": {
+  "comprobado": "2026-12-12T13:25:43+01:00",
+  "error": null,
+  "trenes": [
+   {
+    "salida": "09:15",
+    "llegada": "12:35",
+    "duracion": "3 horas 20 minutos",
+    "directo": false,
+    "tipos": [
+     "Regional",
+     "AVE"
+    ],
+    "precio": "39,7",
+    "disponible": true,
+    "estado": "plazas",
+    "vigilado": false
+   },
+   {
+    "salida": "10:12",
+    "llegada": "14:54",
+    "duracion": "4 horas 42 minutos",
+    "directo": false,
+    "tipos": [
+     "Regional",
+     "Intercity"
+    ],
+    "precio": "26,5",
+    "disponible": true,
+    "estado": "plazas",
+    "vigilado": false
+   },
+   {
+    "salida": "15:28",
+    "llegada": "17:24",
+    "duracion": "1 hora 56 minutos",
+    "directo": true,
+    "tipos": [
+     "Regional"
+    ],
+    "precio": "22,85",
+    "disponible": true,
+    "estado": "plazas",
+    "vigilado": true
+   },
+   {
+    "salida": "16:29",
+    "llegada": "20:02",
+    "duracion": "3 horas 33 minutos",
+    "directo": false,
+    "tipos": [
+     "Regional",
+     "AVANT"
+    ],
+    "precio": "48,55",
+    "disponible": true,
+    "estado": "plazas",
+    "vigilado": false
+   },
+   {
+    "salida": "19:30",
+    "llegada": "21:16",
+    "duracion": "1 hora 46 minutos",
+    "directo": true,
+    "tipos": [
+     "Regional"
+    ],
+    "precio": "22,85",
+    "disponible": false,
+    "estado": "plaza_h",
+    "vigilado": true
+   }
+  ]
+ }
+}
