@@ -1,6 +1,6 @@
 {
  "kpl20b": {
-  "comprobado": "2026-12-13T00:18:02+01:00",
+  "comprobado": "2026-12-13T00:19:20+01:00",
   "error": null,
   "trenes": [
    {
@@ -14,7 +14,7 @@
     "precio": "22,85",
     "disponible": true,
     "estado": "plazas",
-    "vigilado": true
+    "vigilado": false
    },
    {
     "salida": "11:24",
