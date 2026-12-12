@@ -1,12 +1,3 @@
 {
- "vigilar": [
-  {
-   "id": "d48j9y",
-   "origen": "villasequilla",
-   "destino": "albacete",
-   "fecha": "2026-12-13",
-   "horas": [],
-   "solo_directos": true
-  }
- ]
+ "vigilar": []
 }
