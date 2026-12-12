@@ -1,0 +1,15 @@
+{
+  "name": "¿Hay sitio? · Avisador de plazas de tren",
+  "short_name": "¿Hay sitio?",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f5c4d",
+  "theme_color": "#0f5c4d",
+  "lang": "es",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

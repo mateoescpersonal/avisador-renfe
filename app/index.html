@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>¿Hay sitio?</title>
+  <meta name="theme-color" content="#0f5c4d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="¿Hay sitio?">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>¿Hay sitio?</h1>
+      <p class="sub" id="ultima">Avisador de plazas libres</p>
+    </div>
+    <button class="icon-btn" id="btn-ajustes" aria-label="Ajustes">⚙︎</button>
+  </header>
+
+  <main>
+    <div id="aviso-ios" class="banner" hidden>
+      Para recibir avisos en el iPhone, abre esta página en Safari, pulsa
+      <b>Compartir</b> <span aria-hidden="true">⎋</span> y elige <b>Añadir a pantalla de inicio</b>.
+      Luego abre la app desde el icono.
+    </div>
+    <div id="aviso-push" class="banner accion" hidden>
+      <span>Activa los avisos para que te llegue una notificación cuando se libere una plaza.</span>
+      <button class="btn" id="btn-push">Activar avisos</button>
+    </div>
+    <div id="error" class="banner error" hidden></div>
+
+    <section id="vista-config" hidden>
+      <h2>Conectar con tu GitHub</h2>
+      <p class="ayuda">La app guarda tus viajes en tu repositorio de GitHub, y GitHub comprueba Renfe cada 10 minutos.
+        Solo tienes que hacer esto una vez en cada dispositivo.</p>
+      <form id="form-config" class="card">
+        <label>Repositorio
+          <input id="cfg-repo" placeholder="tu-usuario/avisador-renfe" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+        </label>
+        <label>Token de acceso
+          <input id="cfg-token" type="password" placeholder="github_pat_…" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+        </label>
+        <details class="ayuda">
+          <summary>¿Cómo consigo el token?</summary>
+          <ol>
+            <li>En GitHub (con tu cuenta personal): foto de perfil → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+            <li>Nombre: «Hay sitio». Caducidad: la que quieras (por ejemplo, 1 año).</li>
+            <li><b>Repository access</b>: <i>Only select repositories</i> → tu repositorio del avisador.</li>
+            <li><b>Permissions</b> → Repository permissions: <b>Contents</b> = Read and write y <b>Actions</b> = Read and write.</li>
+            <li>Pulsa <b>Generate token</b>, cópialo y pégalo aquí. Solo se guarda en este dispositivo.</li>
+          </ol>
+        </details>
+        <button class="btn" type="submit">Guardar</button>
+        <button class="btn sec" type="button" id="btn-cancelar-config" hidden>Cancelar</button>
+      </form>
+    </section>
+
+    <section id="vista-principal" hidden>
+      <div class="acciones">
+        <button class="btn" id="btn-nuevo">＋ Vigilar un viaje</button>
+        <button class="btn sec" id="btn-comprobar">↻ Comprobar ahora</button>
+      </div>
+
+      <form id="form-nuevo" class="card" hidden>
+        <h2>Nuevo viaje</h2>
+        <div class="sentido">
+          <select id="n-origen" aria-label="Origen"></select>
+          <button type="button" class="icon-btn" id="btn-invertir" aria-label="Invertir sentido">⇅</button>
+          <select id="n-destino" aria-label="Destino"></select>
+        </div>
+        <label>Fecha
+          <input type="date" id="n-fecha" required>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="n-semanas">
+          Repetir el mismo día de las próximas
+          <select id="n-num-semanas"><option>2</option><option selected>4</option><option>8</option></select> semanas
+        </label>
+        <label class="check">
+          <input type="checkbox" id="n-directos">
+          Solo trenes directos (sin transbordo)
+        </label>
+        <p class="ayuda">Tras la primera comprobación (unos minutos) verás todos los trenes del día y podrás marcar con ★ los que te interesan.
+          Si no marcas ninguno, te avisará de cualquier tren que se libere.</p>
+        <div class="fila">
+          <button class="btn" type="submit">Guardar</button>
+          <button class="btn sec" type="button" id="btn-cancelar-nuevo">Cancelar</button>
+        </div>
+      </form>
+
+      <div id="lista"></div>
+      <p class="vacio" id="vacio" hidden>Aún no vigilas ningún viaje. Pulsa «Vigilar un viaje».</p>
+
+      <footer class="pie">
+        <button class="enlace" id="btn-probar">Enviar aviso de prueba</button>
+        ·
+        <a class="enlace" href="https://www.renfe.com/es/es" target="_blank" rel="noopener">Ir a Renfe</a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
