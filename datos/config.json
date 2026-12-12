@@ -1,14 +1,3 @@
 {
- "vigilar": [
-  {
-   "id": "zm5ebi",
-   "origen": "villasequilla",
-   "destino": "albacete",
-   "fecha": "2026-12-13",
-   "horas": [
-    "19:30"
-   ],
-   "solo_directos": true
-  }
- ]
+ "vigilar": []
 }
