@@ -3,7 +3,7 @@ name: Comprobar plazas Renfe
 on:
   schedule:
     # Cada 10 min de 6:00 a 23:59 hora peninsular (en UTC; GitHub puede retrasarlo unos minutos)
-    - cron: "*/10 5-22 * * *"
+        - cron: "*/5 5-22 * * *"
   workflow_dispatch:      # botones "Comprobar ahora" y "Enviar aviso de prueba" de la app
     inputs:
       probar_aviso:
