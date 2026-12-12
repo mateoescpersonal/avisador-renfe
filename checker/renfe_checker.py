@@ -275,7 +275,9 @@ def main() -> None:
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
-        navegador = p.chromium.launch(headless=True)
+        # En GitHub se usa el Chrome que ya trae la máquina (NAVEGADOR=chrome): así no
+        # hay que descargar e instalar un navegador en cada comprobación.
+        navegador = p.chromium.launch(headless=True, channel=os.environ.get("NAVEGADOR") or None)
         try:
             if args.listar:
                 fecha, o, d = args.listar
