@@ -142,7 +142,7 @@ function pintar() {
         <button class="borrar" data-borrar="${v.id}" aria-label="Dejar de vigilar este viaje">×</button>
       </div>
       ${cuerpo}
-      <div class="viaje-meta">${vigila}${v.solo_directos ? " · solo directos" : ""}${st?.comprobado ? ` · comprobado ${haceCuanto(st.comprobado)}` : ""}</div>
+      <div class="viaje-meta">${vigila}${v.solo_directos ? " · solo directos" : ""}${st?.comprobado ? ` · último cambio ${haceCuanto(st.comprobado)}` : ""}</div>
     </article>`;
   }).join("");
 }
@@ -158,16 +158,37 @@ async function cargar() {
   } catch (e) { mostrarError(e); }
 }
 
+async function ultimaEjecucion() {
+  const r = await gh(`/actions/workflows/${WORKFLOW}/runs?per_page=1`);
+  return r.workflow_runs?.[0] || null;
+}
+
 async function cargarUltimaEjecucion() {
   try {
-    const r = await gh(`/actions/workflows/${WORKFLOW}/runs?per_page=1`);
-    const run = r.workflow_runs?.[0];
+    const run = await ultimaEjecucion();
     if (!run) { $("#ultima").textContent = "Aún no se ha comprobado nada"; return; }
-    if (run.status !== "completed") $("#ultima").textContent = "Comprobando Renfe ahora…";
-    else if (run.conclusion === "success") $("#ultima").textContent = `Última comprobación ${haceCuanto(run.updated_at)}`;
+    if (run.status !== "completed") return seguirComprobacion();
+    if (run.conclusion === "success") $("#ultima").textContent = `Última comprobación ${haceCuanto(run.updated_at)}`;
     else $("#ultima").textContent = `⚠️ La última comprobación falló (${haceCuanto(run.updated_at)})`;
-    if (run.status !== "completed") setTimeout(() => cargar(), 20000);
   } catch { /* no es grave */ }
+}
+
+// Mira cada 4 s si GitHub ha terminado la comprobación y recarga en cuanto acaba.
+let siguiendo = null;
+function seguirComprobacion(desde = Date.now()) {
+  clearTimeout(siguiendo);
+  let id = null;
+  const paso = async () => {
+    let run = null;
+    try { run = await ultimaEjecucion(); } catch { /* reintenta */ }
+    const seg = Math.round((Date.now() - desde) / 1000);
+    // La ejecución que nos interesa: la que está en marcha o una creada después de pulsar.
+    if (run && !id && (run.status !== "completed" || new Date(run.created_at).getTime() >= desde - 15000)) id = run.id;
+    if (run && run.id === id && run.status === "completed") return cargar();
+    $("#ultima").textContent = `Comprobando Renfe… ${seg} s`;
+    siguiendo = seg < 300 ? setTimeout(paso, 4000) : (cargar(), null);
+  };
+  paso();
 }
 
 // ------------------------------------------------------------ vistas
@@ -196,7 +217,7 @@ async function comprobarAvisos() {
   if (!soporta || !ajustes.token) { $("#aviso-push").hidden = true; return; }
   const reg = await navigator.serviceWorker.ready;
   const sub = await reg.pushManager.getSubscription();
-    $("#aviso-push").hidden = !!sub && Notification.permission === "granted" && localStorage.getItem("pushGuardado") === sub.endpoint;
+  $("#aviso-push").hidden = !!sub && Notification.permission === "granted" && localStorage.getItem("pushGuardado") === sub.endpoint;
 }
 
 function claveAUint8(b64) {
@@ -222,7 +243,7 @@ async function activarAvisos() {
         break;
       } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; }
     }
-      localStorage.setItem("pushGuardado", json.endpoint);
+    localStorage.setItem("pushGuardado", json.endpoint);
     $("#aviso-push").hidden = true;
     tostada("✅ Avisos activados en este dispositivo");
   } catch (e) { mostrarError(e); }
@@ -275,8 +296,8 @@ $("#form-nuevo").addEventListener("submit", async (ev) => {
     }, `Vigilar ${origen} → ${destino} ${fechas.join(", ")}`);
     localStorage.setItem("ultOrigen", origen); localStorage.setItem("ultDestino", destino);
     $("#form-nuevo").hidden = true;
-    tostada("Guardado. Comprobando Renfe en unos minutos…");
-    setTimeout(cargarUltimaEjecucion, 4000);
+    tostada("Guardado. Comprobando Renfe…");
+    seguirComprobacion();
   } catch (e) { mostrarError(e); }
   boton.disabled = false;
 });
@@ -305,9 +326,8 @@ $("#btn-comprobar").addEventListener("click", async (ev) => {
   ev.target.disabled = true;
   try {
     await gh(`/actions/workflows/${WORKFLOW}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main" }) });
-    tostada("Comprobando… tarda 1-2 minutos");
-    $("#ultima").textContent = "Comprobando Renfe ahora…";
-    setTimeout(cargar, 30000);
+    tostada("Comprobando… suele tardar menos de 1 minuto");
+    seguirComprobacion();
   } catch (e) { mostrarError(e); }
   setTimeout(() => (ev.target.disabled = false), 5000);
 });
