@@ -5,7 +5,9 @@
    "origen": "albacete",
    "destino": "villasequilla",
    "fecha": "2026-12-18",
-   "horas": [],
+   "horas": [
+    "17:38"
+   ],
    "solo_directos": true
   }
  ]
