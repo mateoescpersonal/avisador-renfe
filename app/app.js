@@ -196,7 +196,7 @@ async function comprobarAvisos() {
   if (!soporta || !ajustes.token) { $("#aviso-push").hidden = true; return; }
   const reg = await navigator.serviceWorker.ready;
   const sub = await reg.pushManager.getSubscription();
-  $("#aviso-push").hidden = !!sub && Notification.permission === "granted";
+    $("#aviso-push").hidden = !!sub && Notification.permission === "granted" && localStorage.getItem("pushGuardado") === sub.endpoint;
 }
 
 function claveAUint8(b64) {
@@ -222,6 +222,7 @@ async function activarAvisos() {
         break;
       } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; }
     }
+      localStorage.setItem("pushGuardado", json.endpoint);
     $("#aviso-push").hidden = true;
     tostada("✅ Avisos activados en este dispositivo");
   } catch (e) { mostrarError(e); }
