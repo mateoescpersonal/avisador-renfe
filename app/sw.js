@@ -1,5 +1,5 @@
 // Service worker: recibe los avisos push y guarda la app para abrirla rápido.
-const CACHE = "hay-sitio-v1";
+const CACHE = "hay-sitio-v2";
 const ARCHIVOS = ["./", "index.html", "style.css", "app.js", "config.js", "manifest.json", "icon-192.png"];
 
 self.addEventListener("install", (e) => {
@@ -14,12 +14,13 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-// Red primero (para tener siempre la última versión); caché si no hay conexión.
+// Red primero, saltándose la caché del navegador (así una versión nueva llega al
+// momento); la copia guardada solo se usa si no hay conexión.
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request.url, { cache: "no-cache" })
       .then((r) => { const copia = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copia)); return r; })
       .catch(() => caches.match(e.request))
   );
