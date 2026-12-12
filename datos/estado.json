@@ -1,6 +1,6 @@
 {
  "zm5ebi": {
-  "comprobado": "2026-12-12T17:17:51+01:00",
+  "comprobado": "2026-12-12T17:19:31+01:00",
   "error": null,
   "trenes": [
    {
@@ -42,7 +42,7 @@
     "precio": "22,85",
     "disponible": false,
     "estado": "plaza_h",
-    "vigilado": true
+    "vigilado": false
    },
    {
     "salida": "16:29",
