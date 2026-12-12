@@ -1,6 +1,6 @@
 {
  "ohqcm6": {
-  "comprobado": "2026-12-12T13:25:43+01:00",
+  "comprobado": "2026-12-12T13:26:36+01:00",
   "error": null,
   "trenes": [
    {
@@ -42,7 +42,7 @@
     "precio": "22,85",
     "disponible": true,
     "estado": "plazas",
-    "vigilado": true
+    "vigilado": false
    },
    {
     "salida": "16:29",
