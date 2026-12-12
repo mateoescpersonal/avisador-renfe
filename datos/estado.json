@@ -1,7 +1,7 @@
 {
  "t088bu": {
   "comprobado": "2026-12-12T20:58:51+01:00",
-  "error": null,
+  "error": "Page.expect_response: Timeout 60000ms exceeded while waiting for event \"response\"",
   "trenes": [
    {
     "salida": "06:05",
@@ -85,6 +85,7 @@
     "estado": "plazas",
     "vigilado": false
    }
-  ]
+  ],
+  "intento": "2026-12-12T20:59:59+01:00"
  }
 }
