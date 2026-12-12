@@ -246,8 +246,12 @@ def comprobar(navegador, cfg: dict) -> None:
                     url=url_renfe(v["origen"], v["destino"], fecha),
                 )
                 log("   ↳ aviso enviado")
-        estado[vid] = {"comprobado": ahora, "error": None, "trenes": trenes}
-    escribir(ESTADO, estado)
+        if not prev.get("error") and prev.get("trenes") == trenes:
+            estado[vid] = prev  # nada ha cambiado: no tocar el archivo (evita un commit inútil)
+        else:
+            estado[vid] = {"comprobado": ahora, "error": None, "trenes": trenes}
+    if estado != estado_prev:
+        escribir(ESTADO, estado)
 
 
 def main() -> None:
