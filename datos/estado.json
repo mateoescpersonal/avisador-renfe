@@ -1,7 +1,7 @@
 {
  "kpl20b": {
-  "comprobado": "2026-12-13T00:20:11+01:00",
-  "error": "Page.expect_response: Timeout 60000ms exceeded while waiting for event \"response\"",
+  "comprobado": "2026-12-13T04:20:49+01:00",
+  "error": null,
   "trenes": [
    {
     "salida": "06:05",
@@ -85,7 +85,6 @@
     "estado": "plazas",
     "vigilado": false
    }
-  ],
-  "intento": "2026-12-13T04:15:51+01:00"
+  ]
  }
 }
