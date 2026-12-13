@@ -1,6 +1,6 @@
 {
  "uy4qwl": {
-  "comprobado": "2026-12-13T18:55:37+01:00",
+  "comprobado": "2026-12-13T19:01:12+01:00",
   "error": null,
   "trenes": [
    {
@@ -12,8 +12,8 @@
      "Regional"
     ],
     "precio": "22,85",
-    "disponible": true,
-    "estado": "plazas",
+    "disponible": false,
+    "estado": "plaza_h",
     "vigilado": true
    }
   ]
