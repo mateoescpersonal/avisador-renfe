@@ -1,16 +1,6 @@
 {
  "vigilar": [
   {
-   "id": "kpl20b",
-   "origen": "albacete",
-   "destino": "villasequilla",
-   "fecha": "2026-12-18",
-   "horas": [
-    "17:38"
-   ],
-   "solo_directos": true
-  },
-  {
    "id": "uy4qwl",
    "origen": "villasequilla",
    "destino": "albacete",
