@@ -1,21 +1,7 @@
 {
  "uy4qwl": {
-  "comprobado": "2026-12-13T19:05:55+01:00",
+  "comprobado": "2026-12-13T19:25:36+01:00",
   "error": null,
-  "trenes": [
-   {
-    "salida": "19:30",
-    "llegada": "21:16",
-    "duracion": "1 hora 46 minutos",
-    "directo": true,
-    "tipos": [
-     "Regional"
-    ],
-    "precio": "22,85",
-    "disponible": true,
-    "estado": "plazas",
-    "vigilado": true
-   }
-  ]
+  "trenes": []
  }
 }
